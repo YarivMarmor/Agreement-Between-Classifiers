@@ -1,0 +1,29 @@
+name: Publish owner-approved v1.0.3
+on:
+  push:
+    branches: [publish-approved-v1.0.3]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify and publish approved existing draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          id=476041475
+          tag='v1.0.3'
+          head='712d21857396cd6b8001ff90a4152239e6756d72'
+          asset='AgreementCalculator_v1.0.3.exe'
+          gh api "repos/$repo/releases/$id" > release.json
+          jq -e --arg sha "$head" --arg asset "$asset" '.draft == true and .target_commitish == $sha and any(.assets[]; .name == $asset and .state == "uploaded" and .size > 0)' release.json
+          if gh api "repos/$repo/git/ref/tags/$tag" >/dev/null 2>&1; then
+            echo "Target tag already exists; refusing to overwrite"
+            exit 1
+          fi
+          jq -n --arg tag "$tag" --arg sha "$head" --arg name 'Agreement Between Classifiers v1.0.3' --arg body 'Owner-tested display update. Original numerical methods unchanged. Standalone Windows executable is unsigned. Previous releases remain available. Adds GUI; original CLI remains available.' '{tag_name:$tag,target_commitish:$sha,name:$name,body:$body,draft:false,prerelease:false}' > publish.json
+          gh api --method PATCH "repos/$repo/releases/$id" --input publish.json > published.json
+          jq -e --arg tag "$tag" --arg asset "$asset" '.draft == false and .tag_name == $tag and any(.assets[]; .name == $asset and .state == "uploaded")' published.json
