@@ -36,7 +36,7 @@ The software enables the user to:
 
 ## Software
 
-The software is implemented in Python and provided as a command-line application.
+The software is implemented in Python. Version 1.0.3 adds a graphical desktop application; the original command-line application remains available.
 
 The main Python program is:
 
@@ -112,7 +112,7 @@ A standalone Windows executable is available from the GitHub Releases page.
 
 Current release:
 
-`AgreementCalculator_v1.0.2.exe`
+[AgreementCalculator_v1.0.3.exe](https://github.com/YarivMarmor/Agreement-Between-Classifiers/releases/download/v1.0.3/AgreementCalculator_v1.0.3.exe)
 
 The executable does not require Python to be installed.
 
@@ -144,7 +144,9 @@ If you use the methodology presented in this repository, please cite the associa
 
 If you use the software implementation in computational work, please also cite the software release.
 
-**Software version:** v1.0.2  
+**Current software version:** v1.0.3
+
+**Archived Zenodo citation version:** v1.0.2  
 **DOI:** https://doi.org/10.5281/zenodo.23248937
 
 Suggested software citation:
@@ -161,6 +163,6 @@ This project is released under the MIT License.
 
 For questions regarding the methodology or implementation, please contact the authors through the corresponding publication.
 
-## Graphical interface (v1.0.3 preview)
+## Graphical interface (v1.0.3)
 
-Run `python agreement_gui.py` or use the draft Windows executable for acceptance testing. Enter K and L, then paste a rectangular matrix (one classifier per row, one category per column). Each row must sum to one. Calculate displays the four original measures, and Export CSV saves them. Load example restores the documented reference matrix. Display size and Fit adjust fonts and layout; the editor and viewport have scrollbars. The original command-line program and mathematical formulas remain unchanged. The current public release is unchanged pending acceptance testing.
+Run `python agreement_gui.py` or use the published Windows executable. Enter K and L, then paste a rectangular matrix (one classifier per row, one category per column). Each row must sum to one. Calculate displays the four original measures, and Export CSV saves them. Load example restores the documented reference matrix. Display size and Fit adjust fonts and layout; the editor and viewport have scrollbars. The original command-line program and mathematical formulas remain unchanged. The updated standalone EXE passed automated tests and owner acceptance testing and is publicly available.
