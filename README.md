@@ -160,3 +160,7 @@ This project is released under the MIT License.
 ## Contact
 
 For questions regarding the methodology or implementation, please contact the authors through the corresponding publication.
+
+## Graphical interface (v1.0.3 preview)
+
+Run `python agreement_gui.py` or use the draft Windows executable for acceptance testing. Enter K and L, then paste a rectangular matrix (one classifier per row, one category per column). Each row must sum to one. Calculate displays the four original measures, and Export CSV saves them. Load example restores the documented reference matrix. Display size and Fit adjust fonts and layout; the editor and viewport have scrollbars. The original command-line program and mathematical formulas remain unchanged. The current public release is unchanged pending acceptance testing.
