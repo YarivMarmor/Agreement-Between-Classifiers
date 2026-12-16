@@ -42,6 +42,10 @@ The main Python program is:
 
 `agreement_calculator.py`
 
+## Web edition (preview)
+
+A Streamlit browser interface is available in the `web/` directory, using the same calculation engine as the desktop application. See [web deployment and testing instructions](web/README.md). The Windows release and archived DOI are unchanged.
+
 ## Requirements
 
 To run the Python source code:
@@ -136,7 +140,7 @@ The Python source code used to implement the calculations is available in this r
 
 ## Privacy
 
-This program performs all calculations locally and does not collect or transmit user data.
+The Windows and command-line versions perform calculations locally. The Streamlit web preview sends entered probabilities to the cloud server for calculation; it does not intentionally persist them to disk or a database. Do not enter confidential or personally identifiable information in the web version.
 
 ## Citation
 
